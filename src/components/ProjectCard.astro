@@ -1,0 +1,19 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import ProjectVisual from './ProjectVisual.astro';
+const { project, featured = false } = Astro.props;
+---
+<a class={`project-card ${featured ? 'featured' : ''}`} href={`/projects/${project.slug}`}>
+  {featured ? <ProjectVisual color={project.color} /> : <div class={`compact-index ${project.color}`}><strong>{project.metric}</strong><span>{project.metricLabel}</span></div>}
+  <div class="project-copy">
+    <div class="project-meta"><span>{project.kicker}</span><span>{project.period}</span></div>
+    <h3>{project.title}</h3>
+    <p>{project.summary}</p>
+    <div class="project-foot"><span class="tags">{project.tags.join(' · ')}</span><span class="view">查看项目 <ArrowUpRight size={15} /></span></div>
+  </div>
+</a>
+<style>
+  .project-card { display:grid; grid-template-columns:220px 1fr; gap:26px; padding:20px 0; border-bottom:1px solid var(--line); }.project-card:hover h3 { color:var(--coral); }.project-card.featured { grid-template-columns:1.1fr 1fr; gap:36px; padding-top:0; }.project-copy { display:flex; flex-direction:column; min-height:170px; }.project-meta { display:flex; justify-content:space-between; gap:15px; color:var(--muted); font:10px 'DM Mono',monospace; text-transform:uppercase; }.project-card h3 { margin:22px 0 10px; font:600 23px/1.35 'Noto Serif SC',serif; transition:color .2s; }.project-card:not(.featured) h3 { font-size:18px; margin:12px 0 8px; }.project-card p { margin:0; color:var(--muted); max-width:500px; font-size:13px; line-height:1.8; }.project-foot { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:auto; padding-top:20px; }.tags { color:var(--coral); font:10px 'DM Mono',monospace; }.view { display:flex; align-items:center; gap:4px; font-size:12px; font-weight:700; }.project-card:nth-child(2) .tags { color:var(--teal); }.project-card:nth-child(3) .tags { color:var(--blue); }
+  .project-card { display:grid; grid-template-columns:220px 1fr; gap:26px; padding:20px 0; border-bottom:1px solid var(--line); }.project-card:hover h3 { color:var(--coral); }.project-card.featured { grid-template-columns:1.1fr 1fr; gap:36px; padding-top:0; }.project-copy { display:flex; flex-direction:column; min-height:170px; }.project-meta { display:flex; justify-content:space-between; gap:15px; color:var(--muted); font:10px 'DM Mono',monospace; text-transform:uppercase; }.project-card h3 { margin:22px 0 10px; font:600 23px/1.35 'Noto Serif SC',serif; transition:color .2s; }.project-card:not(.featured) h3 { font-size:18px; margin:12px 0 8px; }.project-card p { margin:0; color:var(--muted); max-width:500px; font-size:13px; line-height:1.8; }.compact-index { min-height:120px; display:flex; flex-direction:column; justify-content:center; padding:17px; border:1px solid #cbd7d1; background:#e8eee9; }.compact-index.coral { background:#f1e7df; border-color:#dfc9bd; }.compact-index.teal { background:#deebe6; border-color:#bfd6cd; }.compact-index.blue { background:#e5e9f3; border-color:#cbd3e7; }.compact-index strong { font:600 27px 'Noto Serif SC',serif; }.compact-index span { margin-top:8px; color:var(--muted); font:10px 'DM Mono',monospace; }.project-foot { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:auto; padding-top:20px; }.tags { color:var(--coral); font:10px 'DM Mono',monospace; }.view { display:flex; align-items:center; gap:4px; font-size:12px; font-weight:700; }.project-card:nth-child(2) .tags { color:var(--teal); }.project-card:nth-child(3) .tags { color:var(--blue); }
+  @media (max-width:680px) { .project-card,.project-card.featured { display:block; }.project-card .project-visual { margin-bottom:18px; }.project-card h3 { font-size:20px; }.project-card:not(.featured) h3 { font-size:17px; }.project-foot { margin-top:15px; } }
+</style>

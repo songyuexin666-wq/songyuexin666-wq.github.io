@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projects } from '../../data/projects';
+---
+<BaseLayout title="科研项目 / 宋玥鑫">
+  <div class="projects-page"><div class="page-heading"><span class="eyebrow">Research archive / 2025</span><h1>科研项目</h1><p>每一个项目都从真实问题出发，记录我的角色、方法和可以被验证的结果。</p></div><div class="project-list">{projects.map((project) => <ProjectCard project={project} />)}</div></div>
+</BaseLayout>
+<style>
+  .projects-page { max-width:1124px; margin:auto; padding:100px 28px 0; }.page-heading { display:flex; align-items:end; justify-content:space-between; gap:40px; padding-bottom:50px; border-bottom:1px solid var(--line); }.page-heading h1 { margin:15px 0 0; font:600 52px 'Noto Serif SC',serif; }.page-heading p { max-width:330px; color:var(--muted); font-size:13px; margin:0; }.project-list { padding-top:20px; }.project-list .project-card { grid-template-columns:220px 1fr; }.project-list .project-card:first-child { grid-template-columns:300px 1fr; }.project-list .project-card:first-child .project-visual { min-height:220px; }.project-list .project-card:first-child h3 { font-size:24px; }.project-list .project-card:not(:first-child) { max-width:900px; }
+  @media (max-width:680px) { .projects-page { padding-top:60px; }.page-heading { display:block; }.page-heading h1 { font-size:42px; }.page-heading p { margin-top:22px; }.project-list .project-card,.project-list .project-card:first-child { display:block; }.project-list .project-card:first-child .project-visual { min-height:180px; } }
+</style>

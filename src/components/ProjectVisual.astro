@@ -1,0 +1,17 @@
+---
+const { color = 'coral', compact = false } = Astro.props;
+---
+<div class={`project-visual ${color} ${compact ? 'compact' : ''}`} aria-hidden="true">
+  <div class="visual-top"><span>RESEARCH / 0{color === 'coral' ? '1' : color === 'teal' ? '2' : '3'}</span><span>FIELD NOTE</span></div>
+  <div class="signal signal-a"></div><div class="signal signal-b"></div><div class="signal signal-c"></div>
+  <div class="visual-core"><span class="core-mark">+</span><span>METHOD<br />/ OUTPUT</span></div>
+  <div class="visual-bottom"><span>01</span><span>02</span><span>03</span><span>04</span></div>
+</div>
+<style>
+  .project-visual { min-height:300px; position:relative; overflow:hidden; background:#e9eee8; border:1px solid #ced7d1; color:#65736e; font:10px 'DM Mono',monospace; letter-spacing:.05em; }
+  .project-visual.coral { background:#f1e7df; color:#b8664e; border-color:#dfc9bd; }.project-visual.teal { background:#deebe6; color:#458a82; border-color:#bfd6cd; }.project-visual.blue { background:#e5e9f3; color:#6678ba; border-color:#cbd3e7; }
+  .visual-top,.visual-bottom { position:absolute; left:17px; right:17px; display:flex; justify-content:space-between; }.visual-top { top:15px; }.visual-bottom { bottom:15px; }.visual-bottom span { border-top:1px solid currentColor; padding-top:5px; width:20%; }.visual-bottom span:not(:first-child) { text-align:right; }
+  .visual-core { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:108px; height:108px; border:1px solid currentColor; border-radius:50%; display:grid; place-content:center; text-align:center; line-height:1.35; }.core-mark { font-size:25px; display:block; line-height:1; text-align:center; margin-bottom:5px; }
+  .signal { position:absolute; width:70%; height:1px; background:currentColor; left:15%; transform-origin:center; opacity:.65; }.signal-a { top:38%; transform:rotate(26deg); }.signal-b { top:55%; transform:rotate(-21deg); }.signal-c { top:61%; transform:rotate(54deg); }
+  .project-visual.compact { min-height:170px; }.compact .visual-core { width:75px; height:75px; font-size:8px; }.compact .core-mark { font-size:18px; }
+</style>
